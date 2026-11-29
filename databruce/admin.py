@@ -919,6 +919,7 @@ class VenueAdmin(CustomModelAdmin):
     "id",
   ]
   ordering = ("name",)
+  prepopulated_fields = {"slug": ("name",)}
 
 
 @admin.register(db_models.Run)

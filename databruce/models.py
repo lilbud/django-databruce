@@ -559,6 +559,7 @@ class Venue(BaseModel):
     default=None,
     editable=True,
     null=True,
+    blank=True,
     help_text="MusicBrainz ID",
   )
 
@@ -582,18 +583,14 @@ class Venue(BaseModel):
     blank=True,
   )
 
-  address = models.CharField(max_length=255)
+  address = models.CharField(max_length=255, blank=True, default=None)
 
   latitude = models.DecimalField(
-    max_digits=9,
-    decimal_places=6,
-    null=True,
+    max_digits=9, decimal_places=6, null=True, blank=True, default=None
   )
 
   longitude = models.DecimalField(
-    max_digits=9,
-    decimal_places=6,
-    null=True,
+    max_digits=9, decimal_places=6, null=True, blank=True, default=None
   )
 
   parent = models.ForeignKey(
@@ -606,7 +603,7 @@ class Venue(BaseModel):
     help_text="Venue that this venue belongs to. E.g. Building on a college campus, theatre in a larger venue, etc.",
   )
 
-  formatted = models.CharField(max_length=255)
+  formatted = models.CharField(max_length=255, blank=True, default=None, null=True)
 
   capacity = models.IntegerField(default=0)
   website_url = models.CharField(default=None, blank=True, max_length=255)
