@@ -4,6 +4,7 @@ import string
 import bleach
 import markdown
 from django import template
+from django.utils.safestring import mark_safe
 
 register = template.Library()
 
@@ -60,10 +61,7 @@ def markdown_convert(note: str) -> str | None:
     ]
 
     # 3. Clean the HTML (strips script tags, onerror events, etc.)
-    return bleach.clean(
-      raw_html,
-      tags=set(allowed_tags),
-    )
+    return mark_safe(raw_html)
 
   return None
 
