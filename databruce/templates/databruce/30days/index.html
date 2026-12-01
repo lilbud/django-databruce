@@ -7,9 +7,8 @@
 {% endblock extrajs %}
 {% block content %}
   <div class="col-12 col-lg-8 text-center justify-content-center">
-    <div class="card message warning mb-3">UPDATE: The form has been fixed and submitting should hide it now. Please do not repeatedly submit entries. If form does not submit, please <a href="{% url "contact" %}">get in touch.</a></div>
-    <div class="text-2xl text-nowrap mb-2 text-center">30 Days of Bruce 2026</div>
-    <div class="text-xl text-primary fw-semibold mb-2">Think you know live Bruce?</div>
+    <div class="text-2xl text-nowrap mb-2 text-center">30 Days of Bruce</div>
+    {% comment %} <div class="text-xl text-primary fw-semibold mb-2">Think you know live Bruce?</div>
     <div class="text-lg my-3">
       Can you tell the E Street Band from The Other Band?
       <br>
@@ -19,11 +18,14 @@
       <br>
       Prove it!
     </div>
-    <div class="text-sm">
+    {% endcomment %}
+    {% comment %} <div class="text-sm">
       Each day in November at 12pm EST/5pm UTC, I'll post a live track from sometime in Bruce's live career (1967-2026). If you think you know the song and when it's from, submit your answer. Get it right and you'll be awarded points.
-    </div>
+    </div> {% endcomment %}
     <hr>
-    {% if day %}
+    <div class="text-lg">30 Days of Bruce has concluded for 2026. Thank you all for playing. The final scoreboard can be seen below. As well as every days entry with a link to download the audio.</div>
+    <hr>
+    {% comment %} {% if day %}
       <div class="text-lg fw-semibold text-center mb-2">Today's (Day {{ day.day }}) Song:</div>
       <div class="text-base text-center mb-2">
         <span class="text-primary fw-semibold">Hint:</span> {{ day.clue }}
@@ -67,58 +69,86 @@
              role="button"
              class="btn btn-sm btn-neutral">Register</a></div>
       {% endif %}
-      <hr>
-      <div class="card">
-        <div class="card-body">
-          <div class="text-sm mb-2">Scoreboard:</div>
-          <div class="text-sm">
-            <ul class="list-group">
-              {% for item in scoreboard %}
-                <li class="list-group-item"><strong>{{ forloop.counter }}.</strong> {{ item.user }} - {{ item.score }}</li>
-              {% endfor %}
-            </ul>
-          </div>
+    <hr> {% endcomment %}
+    <div class="card">
+      <div class="card-body">
+        <div class="text-sm mb-2">Scoreboard:</div>
+        <div class="text-sm">
+          <ul class="list-group">
+            {% for item in scoreboard %}
+              <li class="list-group-item"><strong>{{ forloop.counter }}.</strong> {{ item.user }} - {{ item.score }}</li>
+            {% endfor %}
+          </ul>
         </div>
       </div>
-      <hr>
-      <div class="card">
+    </div>
+    <hr>
+    {% for entry in all_entries %}
+      <div class="card mb-2">
         <div class="card-body">
           <div class="row justify-content-center text-center d-grid gy-2">
-            <div class="text-sm">Yesterday's (Day {{ previous_answer.day }}) Answer:</div>
-            <div class="fw-semibold text-2xl text-primary">{{ previous_answer.song }}</div>
-            <div class="fw-semibold text-base">{{ previous_answer.event.date|date:'Y-m-d' }} - {{ previous_answer.event.venue.formatted }}</div>
-            <div class="text-sm">Answer Explanation: {{ previous_answer.answer_info }}</div>
+            <div class="text-base">Day {{ entry.day }}:</div>
+            <div class="fw-semibold text-2xl text-primary">Song: {{ entry.song }}</div>
+            <div class="fw-semibold text-base">Show: {{ entry.event.date|date:'Y-m-d' }} - {{ entry.event.venue.formatted }}</div>
+            <div class="text-sm">Answer Explanation: {{ entry.answer_info }}</div>
+            <div class="justify-content-center d-flex gx-2 mb-0 mt-3">
+              <audio controls
+                     preload="none"
+                     src="https://databruce.com/static/{{ entry.file_path }}"></audio>
+            </div>
+            <div class="mb-0 mt-3">
+              <a class="btn btn-primary btn-sm"
+                 role="button"
+                 href="https://databruce.com/static/{{ entry.file_path }}"
+                 target="_blank"
+                 rel="noopener noreferrer">Download Audio</a>
+              <br>
+              <span>Link opens in new tab</span>
+            </div>
           </div>
         </div>
       </div>
-    {% else %}
+    {% endfor %}
+    {% comment %} <div class="card">
+      <div class="card-body">
+        <div class="row justify-content-center text-center d-grid gy-2">
+          <div class="text-sm">Yesterday's (Day {{ previous_answer.day }}) Answer:</div>
+          <div class="fw-semibold text-2xl text-primary">{{ previous_answer.song }}</div>
+          <div class="fw-semibold text-base">{{ previous_answer.event.date|date:'Y-m-d' }} - {{ previous_answer.event.venue.formatted }}</div>
+          <div class="text-sm">Answer Explanation: {{ previous_answer.answer_info }}</div>
+        </div>
+      </div>
+    </div> {% endcomment %}
+    {% comment %} {% else %}
       <div class="mb-3 text-2xl text-primary">Check back on November 1st, 2026 at 12pm EST/5pm UTC for the game to start.</div>
-    {% endif %}
+    {% endif %} {% endcomment %}
   </div>
-  <script>
-    const form = document.getElementById('submitEntry');
-    const url = `/30daysofbruce/submit`;
-    const messageDiv = document.querySelector('#response')
+  {% comment %} <script>
+   const form = document.getElementById('submitEntry');
+   const url = `/30daysofbruce/submit`;
+   const messageDiv = document.querySelector('#response')
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const formData = new FormData(form);
+   if (form) {
+     form.addEventListener('submit', async (event) => {
+       event.preventDefault();
+       const formData = new FormData(form);
 
-      fetch(url, {
-          method: 'POST',
-          body: formData,
-          headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-          }
-        })
-        .then(response => response.json())
-        .then(data => {
-          form.classList.add('d-none');
-          formUpdate(data.messages, messageDiv);
-        })
-        .catch(error => {
-          console.error('Error:', error);
-        });
-    });
-  </script>
+       fetch(url, {
+           method: 'POST',
+           body: formData,
+           headers: {
+             'X-Requested-With': 'XMLHttpRequest'
+           }
+         })
+         .then(response => response.json())
+         .then(data => {
+           form.classList.add('d-none');
+           formUpdate(data.messages, messageDiv);
+         })
+         .catch(error => {
+           console.error('Error:', error);
+         });
+     });
+   }
+ </script> {% endcomment %}
 {% endblock content %}

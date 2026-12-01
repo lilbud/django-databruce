@@ -138,15 +138,19 @@ class ThirtyDaysView(TemplateView):
     date = timezone.now()
 
     # 1. Fixed the filter operators for "between" logic
-    context["day"] = ThirtydaysDayEntries.objects.filter(
+    context["current_day"] = ThirtydaysDayEntries.objects.filter(
       available_from__lte=date,
       available_to__gt=date,
     ).first()
 
+    context["all_entries"] = (
+      ThirtydaysDayEntries.objects.all().select_related("event__venue").order_by("day")
+    )
+
     context["scoreboard"] = (
       ThirtydaysScoreboard.objects.all()
       .select_related("user")
-      .order_by("-score", "user__username")[:10]
+      .order_by("-score", "user__username")
     )
 
     # 2. Added a safety check in case context["day"] is None
