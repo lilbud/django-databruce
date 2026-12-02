@@ -337,7 +337,7 @@ class EventsSerializer(BaseSerializer):
 
   leg = serializers.CharField(required=False, source="leg.name", max_length=255)
 
-  rank = serializers.IntegerField(required=False)
+  rank = serializers.FloatField(required=False)
   user_present = serializers.BooleanField(required=False)
   public = serializers.BooleanField(required=False)
 

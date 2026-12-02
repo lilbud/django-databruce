@@ -668,13 +668,13 @@ class EventsFilter(dj_filters.FilterSet):
     ]
 
     # Only inject the exact date boost if we actually have a full valid date
-    if parsed_year and parsed_month and parsed_day:
-      exact_date_match = Q(
-        date__year=parsed_year,
-        date__month=parsed_month,
-        date__day=parsed_day,
-      )
-      ranking_cases.append(When(exact_date_match, then=Value(1.0)))
+    # if parsed_year and parsed_month and parsed_day:
+    #   exact_date_match = Q(
+    #     date__year=parsed_year,
+    #     date__month=parsed_month,
+    #     date__day=parsed_day,
+    #   )
+    #   ranking_cases.append(When(exact_date_match, then=Value(1.0)))
 
     return (
       queryset.annotate(
@@ -688,7 +688,7 @@ class EventsFilter(dj_filters.FilterSet):
         Q(event_id__startswith=str(value)) | date_conditions | Q(search=query),
         rank__gt=0.1,
       )
-      .order_by("event_id")
+      .order_by("-rank")
     )
 
   def filter_time_frame(self, queryset, name, value):
