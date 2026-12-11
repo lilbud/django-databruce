@@ -375,9 +375,9 @@
     color: var(--color-black) !important;
   }
 
-  a small {
+  /* a small {
     color: var(--color-gray-600) !important;
-  }
+  } */
 
   /* column control button icon color */
   table span.dtcc span.dtcc-button-icon,

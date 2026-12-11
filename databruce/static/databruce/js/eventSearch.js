@@ -92,6 +92,7 @@ function eventSearch(query) {
           data.results.forEach(element => {
             resultsContainer.insertAdjacentHTML('beforeend',
               `<a href="/events/${element.event_id}" tabindex="-1" class="list-group-item search-item">
+                ${element.title ? `<small>${element.title}</small><br>` : ''}
                 ${element.date} ${element.early_late ? element.early_late : ''}<br>${element.venue.name} - ${element.artist.name || 'Unknown Artist'}
               </a>`
             );

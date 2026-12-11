@@ -25,8 +25,8 @@ event_table_columns = [
     },
   },
   {
-    'data': 'setlist',
-    'name': 'setlist',
+    'data': 'has_setlist',
+    'name': 'has_setlist',
     'className': 'text-center text-xs',
     'render': function (data, type, row, meta) {
       return data ? `<i class="bi bi-check-lg"></i>` : ''
