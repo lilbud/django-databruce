@@ -100,10 +100,21 @@ LOGGING = {
   },
 }
 
+
+def filter_compressor_spans(event, hint):
+  if "spans" in event:
+    event["spans"] = [
+      span
+      for span in event["spans"]
+      if "django_compressor" not in span.get("description", "")
+    ]
+  return event
+
+
 sentry_sdk.init(
   dsn=os.getenv("SENTRY_DSN"),
   send_default_pii=True,
-  traces_sample_rate=1.0,
+  before_send_transaction=filter_compressor_spans,
 )
 
 # Database
