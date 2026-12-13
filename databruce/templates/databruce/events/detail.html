@@ -16,34 +16,14 @@
     {% include "databruce/partials/admin_edit_btn.html" with view="event" item=event.id %}
   {% endif %}
   <div class="col d-grid gap-0 gx-0">
-    <!-- next and last buttons-->
-    {% comment %} <div class="row mb-2 gx-0">
-      <div class="col gap-0 column-gap-1 d-flex justify-content-end">
-        {% if prev_event %}
-          <a role="button"
-             class="btn btn-sm btn-neutral icon-button"
-             data-bs-toggle="tooltip"
-             data-bs-placement="top"
-             data-bs-html="true"
-             data-bs-title="<div>{{ prev_event.get_date }}<br>{{ prev_event.artist }}<br>{{ prev_event.venue.name }}</div>"
-             href="{% url 'event_details' id=prev_event.event_id %}"><i class="bi bi-chevron-left"></i>Prev</a>
-        {% endif %}
-        {% if next_event %}
-          <a role="button"
-             class="btn btn-sm btn-neutral icon-button"
-             data-bs-toggle="tooltip"
-             data-bs-placement="top"
-             data-bs-html="true"
-             data-bs-title="<div>{{ next_event.get_date }}<br>{{ next_event.artist }}<br>{{ next_event.venue.name }}</div>"
-             href="{% url 'event_details' id=next_event.event_id %}">Next<i class="bi bi-chevron-right"></i></a>
-        {% endif %}
-      </div>
-    </div> {% endcomment %}
     {% if not event.date %}
       <!-- message cards -->
       <div class="row mb-2 gx-0">
         <div class="col">
-          <div class="card message info">This is a placeholder date, actual date unknown.</div>
+          {% for message in messages %}
+            <div class="card message {{ message.tags }} fst-italic p-2">{{ message|safe }}</div>
+          {% endfor %}
+          {% comment %} <div class="card message info">This is a placeholder date, actual date unknown.</div> {% endcomment %}
         </div>
       </div>
     {% endif %}
@@ -126,6 +106,10 @@
                    data-bs-html="true"
                    data-bs-title="<div>{{ prev_event.get_date }}<br>{{ prev_event.artist }}<br>{{ prev_event.venue.name }}</div>"
                    href="{% url 'event_details' id=prev_event.event_id %}"><i class="bi bi-chevron-left"></i>Prev</a>
+              {% else %}
+                <div role="button"
+                     class="btn btn-sm btn-neutral-subtle icon-button w-100 disabled"
+                     disabled><i class="bi bi-chevron-left"></i>Prev</div>
               {% endif %}
               {% if next_event %}
                 <a role="button"
@@ -135,6 +119,10 @@
                    data-bs-html="true"
                    data-bs-title="<div>{{ next_event.get_date }}<br>{{ next_event.artist }}<br>{{ next_event.venue.name }}</div>"
                    href="{% url 'event_details' id=next_event.event_id %}">Next<i class="bi bi-chevron-right"></i></a>
+              {% else %}
+                <div role="button"
+                     class="btn btn-sm btn-neutral-subtle icon-button w-100 disabled"
+                     disabled>Next<i class="bi bi-chevron-right"></i></div>
               {% endif %}
             </div>
           </div>
