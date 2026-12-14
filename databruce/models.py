@@ -1420,7 +1420,8 @@ class Song(BaseModel):
     default=None,
     editable=True,
     null=True,
-    help_text="MusicBrainz ID",
+    blank=True,
+    help_text="MusicBrainz Work ID",
   )
 
   length = models.TimeField(default=None, blank=True, null=True)
