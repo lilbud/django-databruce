@@ -433,6 +433,14 @@ table {
   font-size: var(--text-lg)
 }
 
+.info-card {
+  padding: 0.5rem !important;
+}
+
+.info-card .value {
+  font-size: var(--text-sm);
+}
+
 /* card */
 /* custom message card */
 .card.message {

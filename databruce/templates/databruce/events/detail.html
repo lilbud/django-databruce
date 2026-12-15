@@ -682,7 +682,7 @@
                         -
                       {% endif %}
                     </div>
-                    {% if event.run %}<small>Across All Shows on Run</small>{% endif %}
+                    {% if event.run %}<small class="text-muted">Across All Shows on Run</small>{% endif %}
                   </div>
                 </div>
                 <div class="col">
@@ -697,14 +697,14 @@
                         -
                       {% endif %}
                     </div>
-                    {% if event.run %}<small>Across All Shows on Run</small>{% endif %}
+                    {% if event.run %}<small class="text-muted">Across All Shows on Run</small>{% endif %}
                   </div>
                 </div>
                 <div class="col">
                   <div class="card info-card">
                     <div class="title">Ticket Price Range</div>
                     <div class="value">{{ ticket_range|default_if_none:"-" }}</div>
-                    {% if event.run %}<small>Across All Shows on Run</small>{% endif %}
+                    {% if event.run %}<small class="text-muted">Across All Shows on Run</small>{% endif %}
                   </div>
                 </div>
                 <div class="col">
@@ -717,7 +717,7 @@
                         {{ event.promo_company|default_if_none:"-" }}
                       {% endif %}
                     </div>
-                    {% if event.run %}<small>Across All Shows on Run</small>{% endif %}
+                    {% if event.run %}<small class="text-muted">Across All Shows on Run</small>{% endif %}
                   </div>
                 </div>
                 <div class="col">
@@ -732,7 +732,7 @@
                         -
                       {% endif %}
                     </div>
-                    {% if event.run %}<small>Across All Shows on Run</small>{% endif %}
+                    {% if event.run %}<small class="text-muted">Across All Shows on Run</small>{% endif %}
                   </div>
                 </div>
               </div>

@@ -113,7 +113,7 @@
                     -
                   {% endif %}
                 </div>
-                <small>Across All Shows on Run</small>
+                <small class="text-muted">Across All Shows on Run</small>
               </div>
             </div>
             <div class="col">
@@ -126,35 +126,35 @@
                     -
                   {% endif %}
                 </div>
-                <small>Across All Shows on Run</small>
+                <small class="text-muted">Across All Shows on Run</small>
               </div>
             </div>
             <div class="col">
               <div class="card info-card">
                 <div class="title">Ticket Price Range</div>
                 <div class="value">{{ ticket_range|default_if_none:"-" }}</div>
-                <small>Across All Shows on Run</small>
+                <small class="text-muted">Across All Shows on Run</small>
               </div>
             </div>
             <div class="col">
               <div class="card info-card">
                 <div class="title">Promoter</div>
                 <div class="value">{{ info.promo_company|default_if_none:"-" }}</div>
-                <small>Across All Shows on Run</small>
+                <small class="text-muted">Across All Shows on Run</small>
               </div>
             </div>
             <div class="col">
               <div class="card info-card">
                 <div class="title">Shows/Sellouts</div>
                 <div class="value">{{ info.num_sellout|default_if_none:"-" }} / {{ info.num_events|default_if_none:"-" }}</div>
-                <small>Across All Shows on Run</small>
+                <small class="text-muted">Across All Shows on Run</small>
               </div>
             </div>
             <div class="col">
               <div class="card info-card">
                 <div class="title">Source</div>
                 <div class="value">{{ info.box_office_source|default_if_none:"-" }}</div>
-                <small>Across All Shows on Run</small>
+                <small class="text-muted">Across All Shows on Run</small>
               </div>
             </div>
           </div>
