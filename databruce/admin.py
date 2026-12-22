@@ -1077,6 +1077,7 @@ class ArticleForm(forms.ModelForm):
       "category",
       "collection",
       "excerpt",
+      "note",
       "published_at",
       "content",
     ]
