@@ -246,12 +246,13 @@ class IndexView(PageTitleMixin, TemplateView):
     event_filter = Q(
       Q(date__month=month)
       & Q(date__day=day)
-      & Q(
-        artist__bruce_band=True,
-      )
+      # & Q(
+      #   artist__bruce_band=True,
+      # )
       & Q(setlist_event__set_name__in=SetType.valid_sets())
-      & Q(setlist_certainty="Confirmed")
-      & ~Q(tour__name__icontains="misc.")
+      & Q(public=True)
+      # & Q(setlist_certainty="Confirmed")
+      # & ~Q(tour__name__icontains="misc.")
       & ~Q(tour_id__in=[25, 48]),  # broadway
     )
 
@@ -265,10 +266,24 @@ class IndexView(PageTitleMixin, TemplateView):
       .filter(event_filter)
       .distinct("event_id")
       .order_by("-event_id")
-      .first()
     )
 
-    context["featured_event"] = queryset
+    if queryset:
+      context["featured_event"] = queryset.first()
+      print(context["featured_event"])
+    else:
+      context["featured_event"] = queryset = (
+        Event.objects.select_related(
+          "artist",
+          "venue",
+          "tour",
+        )
+        .prefetch_related("setlist_event")
+        .filter(event_id="19780919-01")
+        .distinct("event_id")
+        .order_by("-event_id")
+        .first()
+      )
 
     context["latest_event"] = (
       Event.objects.select_related("artist", "venue")
