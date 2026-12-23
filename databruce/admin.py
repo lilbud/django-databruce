@@ -523,7 +523,6 @@ class EventForm(forms.ModelForm):
         )
     else:
       self.instance.length = None
-      cleaned_data["length"] = None  # ty: ignore[invalid-assignment, not-subscriptable]
 
     return cleaned_data
 

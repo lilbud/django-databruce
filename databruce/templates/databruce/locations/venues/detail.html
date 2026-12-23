@@ -1,7 +1,7 @@
 {% extends "databruce/narrow_layout.html" %}
 {% load static %}
 {% block title %}
-  Venue "{{ info.get_name }}"
+  Venue "{{ info.name }}"
 {% endblock title %}
 {% block extrajs %}
   <script src="{% static 'databruce/js/songTable.js' %}"></script>
@@ -42,20 +42,6 @@
                 </div>
               {% endif %}
               {% if info.website_url or info.wikipedia_url %}
-                {% comment %} <div class="prefix-container">
-                  <div class="col">
-                    <span class="prefix">Links</span>
-                    <span class="value">
-                      {% if info.website_url %}
-                        <a href="{{ info.website_url }}">Official Website</a>
-                      {% endif %}
-                      ,
-                      {% if info.wikipedia_url %}
-                        <a href="{{ info.wikipedia_url }}">Wikipedia</a>
-                      {% endif %}
-                    </span>
-                  </div>
-                </div> {% endcomment %}
                 <div>
                   <div class="fw-medium">Links:</div>
                   <div>
@@ -85,18 +71,20 @@
                   </div>
                 </div>
               {% endif %}
-              <div>
-                <div class="fw-medium">Same Address As:</div>
+              {% if shared_loc %}
                 <div>
-                  <ul>
-                    {% for venue in shared_loc %}
-                      <li>
-                        <a href="{% url "venue_details" slug=venue.slug %}">{{ venue.name }}</a>
-                      </li>
-                    {% endfor %}
-                  </ul>
+                  <div class="fw-medium">Same Address As:</div>
+                  <div>
+                    <ul>
+                      {% for venue in shared_loc %}
+                        <li>
+                          <a href="{% url "venue_details" slug=venue.slug %}">{{ venue.name }}</a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
                 </div>
-              </div>
+              {% endif %}
             </div>
           </div>
         </div>

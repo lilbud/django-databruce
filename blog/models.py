@@ -1,5 +1,6 @@
 from uuid import uuid4
 
+from django.contrib.auth import get_user_model
 from django.db import models as dj_models
 from django.urls import reverse
 
@@ -48,11 +49,19 @@ class BlogTag(BaseModel):
     super().save(*args, **kwargs)
 
 
+def get_default_author():
+  User = get_user_model()
+  user, _ = User.objects.get_or_create(username="lilbud", defaults={"is_active": False})
+  return user.pk
+
+
 class BlogPost(BaseModel):
   id = dj_models.AutoField(primary_key=True)
   title = dj_models.CharField(max_length=255)
   slug = dj_models.SlugField(unique=True, blank=True)
-  author = dj_models.ForeignKey(CustomUser, on_delete=dj_models.CASCADE)
+  author = dj_models.ForeignKey(
+    CustomUser, on_delete=dj_models.CASCADE, default=get_default_author
+  )
   body = dj_models.TextField()
   excerpt = dj_models.CharField(max_length=255, blank=True)
 

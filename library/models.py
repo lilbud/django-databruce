@@ -77,7 +77,7 @@ class Article(BaseModel):
 
   language = models.CharField(
     choices=ArticleLanguage.choices,
-    default=None,
+    default=ArticleLanguage.ENGLISH,
     blank=True,
     max_length=255,
   )
