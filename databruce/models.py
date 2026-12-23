@@ -829,9 +829,7 @@ class Event(BaseModel):
     help_text="Box Office Note",
   )
   sellout = models.BooleanField(
-    blank=True,
-    null=True,
-    default=None,
+    default=False,
     help_text="All tickets sold",
   )
   ticket_range = models.CharField(
@@ -845,6 +843,12 @@ class Event(BaseModel):
     max_length=255,
     default=None,
     help_text="Company involved in promoting event",
+  )
+  also_appearing = models.CharField(
+    blank=True,
+    max_length=255,
+    default=None,
+    help_text="Other acts on the bill for this event",
   )
 
   type = models.ManyToManyField(
@@ -1926,7 +1930,9 @@ class Run(BaseModel):
     max_length=255,
     help_text="Notes about box office data.",
   )
-  sellout = models.BooleanField(blank=True, help_text="Did all shows on run sell out?")
+  sellout = models.BooleanField(
+    default=False, help_text="Did all shows on run sell out?"
+  )
   promo_company = models.CharField(
     blank=True,
     max_length=255,

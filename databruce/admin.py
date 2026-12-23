@@ -457,7 +457,7 @@ class EventForm(forms.ModelForm):
     required=False,
   )
 
-  exclude = ["summary", "type"]
+  exclude = ["summary", "type", "also_appearing"]
 
   class Meta:
     model = db_models.Event

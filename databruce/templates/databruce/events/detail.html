@@ -274,7 +274,7 @@
               <div class="d-none d-xl-block">{% partial event-note %}</div>
             {% endif %}
             {% if start_time or scheduled_time or event.length or event.public %}
-              <div class="d-flex gap-3 gap-lg-3">
+              <div class="row d-flex gap-3 gap-lg-3">
                 {% if start_time or scheduled_time or event.length %}
                   <div class="col-12 col-md-6 col-xl-12">
                     <div class="card h-100">
@@ -418,6 +418,20 @@
                     </div>
                   </div>
                 {% endif %}
+              </div>
+            {% endif %}
+            {% if event.also_appearing %}
+              <div class="col-12">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <span class="d-flex gap-2">Also Appearing
+                      <i data-bs-toggle="tooltip"
+                         data-bs-title="Other acts on the bill for this event"
+                         class="bi bi-question-circle-fill"></i>
+                    </span>
+                  </div>
+                  <div class="card-body py-2">{{ event.also_appearing }}</div>
+                </div>
               </div>
             {% endif %}
             {% if setlist_certainty %}
@@ -680,6 +694,19 @@
                         {{ event.run.total_sales|intcomma }}
                       {% else %}
                         -
+                      {% endif %}
+                    </div>
+                    {% if event.run %}<small class="text-muted">Across All Shows on Run</small>{% endif %}
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card info-card">
+                    <div class="title">Sellout</div>
+                    <div class="value">
+                      {% if event.run.sellout %}
+                        {{ event.run.sellout|yesno:"Yes,No,-" }}
+                      {% else %}
+                        {{ event.sellout|yesno:"Yes,No,-" }}
                       {% endif %}
                     </div>
                     {% if event.run %}<small class="text-muted">Across All Shows on Run</small>{% endif %}

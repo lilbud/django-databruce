@@ -766,3 +766,22 @@ First public release of the site. Site was locked behind a login and accounts on
 ## Fixed
 
 - Fixed album breakdown "expand all" button
+
+# v1.43 (December 2026)
+
+## Added
+
+- [Event Detail] Added "Also Appearing" card to the event detail page. This shows any artists who were also on the bill with Bruce at a given show.
+- [Event Detail] Added a "Sellout" card to the Event Detail stats tab.
+
+# Fixed
+
+- Fixed venue name not showing in venue detail page title.
+- Fixed missing "setlist" check on some event tables.
+- [Event Detail] Fixed card wrapping on overview tab. The rating card was messed up on some screens.
+- [Event Detail] Added "All Shows on Run" to info cards.
+
+# Changed
+
+- Removed event date match from event search modal. Was causing issues with the results.
+- [Event Detail] Changed Prev/Next buttons. Moved them into the header card and changed their color. If there are no prev/next events then the respective button is now disabled. Very much influenced by WTED Archives.
