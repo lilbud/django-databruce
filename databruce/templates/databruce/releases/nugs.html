@@ -10,61 +10,23 @@
     <div class="row mb-3">
       <div class="col">
         <div class="text-2xl">Nugs Releases</div>
-        <div class="text-base mb-2">Shows released on Nugs. Links lead to the page where you can purchase those shows. All times are listed in UTC.</div>
+        <div class="text-base">Shows released on Nugs. Links lead to the page where you can purchase those shows. All times are listed in UTC.</div>
       </div>
     </div>
-    <div class="row justify-content-center align-items-center mt-3">
-      <div class="col-12">
-        <a class="btn btn-neutral text-sm w-100 collapse-toggle"
-           id="filterCollapseToggle"
-           data-bs-toggle="collapse"
-           href="#filterCollapse"
-           role="button"
-           aria-expanded="false"
-           aria-controls="filterCollapse">
-          <span id="collapseText">Show Filters</span>
-          <svg xmlns="http://www.w3.org/2000/svg"
-               width="16"
-               height="16"
-               fill="currentColor"
-               class="bi bi-chevron-down collapse-icon"
-               viewBox="0 0 16 16">
-            <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
-          </svg>
-        </a>
+    <div id="tableToolbar" class="row g-2 align-items-center py-2">
+      <!-- Search Input: Takes up remaining space on desktop (col-md-auto or col-md-4) -->
+      <div class="col-12 col-lg">
+        <label for="search" class="form-label text-nowrap text-muted">Search:</label>
+        <div class="input-group input-group-sm">
+          <input type="text"
+                 id="search"
+                 class="form-control form-control-sm"
+                 placeholder="Type to search table...">
+        </div>
       </div>
-    </div>
-    <div class="collapse" id="filterCollapse">
-      <div class="flex-column d-grid row-gap-2 pt-3 px-1">
-        <div class="col-12 d-flex align-items-center justify-content-center gap-2">
-          <label for="search" class="form-label col-2 col-md-1 text-nowrap">Search</label>
-          <div class="input-group input-group-sm">
-            <input type="text"
-                   id="search"
-                   class="form-control form-control-sm"
-                   placeholder="Type to search table...">
-          </div>
-        </div>
-        <div class="col-12 d-flex align-items-center justify-content-center gap-2">
-          <label for="PublicityFilter" class="form-label col-2 col-md-1">Category</label>
-          <select id="PublicityFilter"
-                  class="form-select form-select-sm publicity-filter">
-            <option value="">All</option>
-            {% for item in categories %}
-              <option value="{{ item.0 }}">{{ item.1 }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div class="d-flex col-12 align-items-center justify-content-center justify-content-sm-start gap-2"
-             id="dropdown-container">
-          <label for="tableOrder" class="form-label col-2 col-md-1 text-nowrap">Order By:</label>
-          <select name=""
-                  id="tableOrder"
-                  class="form-select form-select-sm column-order"
-                  autocomplete="off">
-            <option value="0-asc" selected></option>
-          </select>
-        </div>
+      <!-- Category Filter -->
+      <div class="col-12 col-lg-2">
+        {% include "databruce/partials/multiselect_filter.html" with table_id="releasesTable" name="category" label="Category" choices=categories col_index=3 %}
       </div>
     </div>
     <div class="row my-3">
@@ -299,13 +261,6 @@
             el.textContent = `of ${info.pages || 1}`;
           })
         }
-      });
-
-      $('#PublicityFilter').on('change', function() {
-        var selectedValue = this.value;
-        table.order([
-          [0, 'desc']
-        ]).column(3).search(selectedValue ? selectedValue : '', true, false).draw();
       });
 
       tableSearch(table, 'search');

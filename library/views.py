@@ -21,7 +21,7 @@ class ArticleListView(TemplateView):
     context["title"] = self.title
     context["categories"] = Article.ArticleCategory.choices
     context["languages"] = Article.ArticleLanguage.choices
-    context["collections"] = Collection.objects.all().values("slug", "name")
+    context["collections"] = Collection.objects.all().values_list("slug", "name")
 
     return context
 

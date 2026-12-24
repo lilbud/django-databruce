@@ -1105,7 +1105,6 @@ button {
   opacity: 0;
   visibility: hidden;
   border-radius: var(--bs-border-radius) !important;
-  /* padding: 0.3rem !important; */
   overflow-x: hidden;
   transform: translateY(2px);
 }
@@ -1118,7 +1117,7 @@ div.dt-button-collection {
 .dropdown-menu.show {
   opacity: 1;
   visibility: visible;
-  max-height: 250px;
+  /* max-height: 250px; */
   box-shadow: var(--bs-box-shadow);
 }
 
@@ -1228,8 +1227,28 @@ pre {
   border-width: 1px;
 }
 
+.form-check-label {
+  cursor: pointer;
+}
+
 .input-group input {
   border-radius: var(--bs-border-radius-sm) !important;
+}
+
+.js-multiselect-dropdown>.dropdown-menu {
+  min-width: 220px;
+  max-height: none;
+  overflow: visible;
+}
+
+.js-multiselect-dropdown .dropdown-choices {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.checkbox-scroll-list {
+  max-height: 300px;
+  overflow-y: auto;
 }
 
 .form-select-sm {

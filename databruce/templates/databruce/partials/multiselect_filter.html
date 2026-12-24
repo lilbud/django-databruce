@@ -1,0 +1,113 @@
+{% comment %} <div class="col-12 col-lg-2"> {% endcomment %}
+<label for="{{ name }}FilterBtn"
+       class="form-label col-2 col-md-1 text-nowrap text-muted">{{ label }}:</label>
+<div class="dropdown js-multiselect-dropdown w-100"
+     data-filter-name="{{ name }}"
+     data-table-id="{{ table_id }}"
+     data-column-index="{{ col_index }}">
+  <button class="form-select form-select-sm text-start text-truncate publicity-filter js-filter-btn"
+          type="button"
+          id="{{ name }}FilterBtn"
+          data-bs-toggle="dropdown"
+          data-bs-auto-close="outside"
+          aria-expanded="false">All</button>
+  <div class="dropdown-menu p-0 w-100" aria-labelledby="{{ name }}FilterBtn">
+    <div class="p-2 dropdown-choices">
+      {% for choice in choices|dictsort:1 %}
+        <div class="form-check dropdown-item rounded px-2 py-1">
+          <input class="form-check-input js-filter-checkbox ms-0 me-2"
+                 type="checkbox"
+                 name="{{ name }}"
+                 value="{{ choice.0 }}"
+                 id="{{ name }}_{{ choice.0 }}">
+          <label class="form-check-label w-100" for="{{ name }}_{{ choice.0 }}">{{ choice.1 }}</label>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="d-flex justify-content-between align-items-center dropdown-footer p-2 rounded-bottom">
+      <button type="button"
+              class="btn btn-danger btn-sm text-decoration-none text-muted px-3 js-filter-clear">Clear</button>
+      <button type="button" class="btn btn-success btn-sm px-3 js-filter-apply">Apply</button>
+    </div>
+  </div>
+</div>
+{% comment %} </div> {% endcomment %}
+<script>
+  if (!window.multiselectFilterInitialized) {
+    window.multiselectFilterInitialized = true;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      function getTableInstance(tableSelector) {
+        if (!tableSelector) {
+          console.warn('Missing data-table-id on .js-multiselect-dropdown');
+          return null;
+        }
+        // Automatically prepend '#' if omitted in the template include
+        const selector = tableSelector.startsWith('#') ? tableSelector : `#${tableSelector}`;
+
+        if ($.fn.dataTable.isDataTable(selector)) {
+          return $(selector).DataTable();
+        }
+        console.warn(`DataTable "${selector}" is not initialized yet.`);
+        return null;
+      }
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function updateDropdownLabel(dropdown) {
+        const btn = dropdown.querySelector('.js-filter-btn');
+        const selectedLabels = Array.from(dropdown.querySelectorAll('.js-filter-checkbox:checked'))
+          .map(cb => cb.nextElementSibling.textContent.trim());
+
+        if (selectedLabels.length === 0) {
+          btn.textContent = 'All';
+        } else if (selectedLabels.length <= 2) {
+          btn.textContent = selectedLabels.join(', ');
+        } else {
+          btn.textContent = `${selectedLabels.length} selected`;
+        }
+      }
+
+      function applyColumnFilter(dropdown) {
+        const table = getTableInstance(dropdown.dataset.tableId);
+        if (!table) return;
+
+        const colIndex = parseInt(dropdown.dataset.columnIndex, 10);
+        const selectedValues = Array.from(dropdown.querySelectorAll('.js-filter-checkbox:checked'))
+          .map(cb => escapeRegex(cb.value.trim()));
+
+        const regexPattern = selectedValues.length > 0 ?
+          `^(${selectedValues.join('|')})$` :
+          '';
+
+        table.column(colIndex).search(regexPattern, true, false).draw();
+      }
+
+      document.addEventListener('click', (e) => {
+        const applyBtn = e.target.closest('.js-filter-apply');
+        const clearBtn = e.target.closest('.js-filter-clear');
+
+        if (applyBtn) {
+          const dropdown = applyBtn.closest('.js-multiselect-dropdown');
+          const toggleBtn = dropdown.querySelector('.js-filter-btn');
+
+          updateDropdownLabel(dropdown);
+          applyColumnFilter(dropdown);
+          bootstrap.Dropdown.getOrCreateInstance(toggleBtn).hide();
+        }
+
+        if (clearBtn) {
+          const dropdown = clearBtn.closest('.js-multiselect-dropdown');
+          const toggleBtn = dropdown.querySelector('.js-filter-btn');
+
+          dropdown.querySelectorAll('.js-filter-checkbox').forEach(cb => cb.checked = false);
+          applyColumnFilter(dropdown);
+          updateDropdownLabel(dropdown);
+          bootstrap.Dropdown.getOrCreateInstance(toggleBtn).hide();
+        }
+      });
+    });
+  }
+</script>

@@ -267,7 +267,9 @@ class DataTablesFilterBackend(BaseFilterBackend):
           except FieldDoesNotExist:
             continue
 
-          global_q |= Q(**{lookup: search_value})
+          value = f"{search_value.replace(' ', '-')}|{search_value}"
+
+          global_q |= Q(**{lookup: value})
 
       if config["search_value"]:
         is_filtered = True
@@ -287,7 +289,9 @@ class DataTablesFilterBackend(BaseFilterBackend):
           except FieldDoesNotExist:
             continue
 
-          column_q &= Q(**{lookup: config["search_value"]})
+          value = f"{config['search_value'].replace(' ', '-')}|{config['search_value']}"
+
+          column_q &= Q(**{lookup: value})
 
     # --- 3. ORDERING LOGIC ---
     order_list = self.get_ordering_fields(request=request, fields=fields)
@@ -335,6 +339,8 @@ class DataTablesFilterBackend(BaseFilterBackend):
       sb_index += 1
 
     if is_filtered:
+      print(global_q)
+      print(column_q)
       queryset = queryset.filter(global_q & column_q)
 
     if sb_filter:

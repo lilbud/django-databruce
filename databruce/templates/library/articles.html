@@ -17,6 +17,7 @@
     <div id="tableToolbar" class="row g-2 align-items-center py-2">
       <!-- Search Input: Takes up remaining space on desktop (col-md-auto or col-md-4) -->
       <div class="col-12 col-lg">
+        <label for="categoryFilter" class="form-label text-nowrap text-muted">Search:</label>
         <div class="input-group input-group-sm">
           <span class="input-group-text bg-body-secondary text-body-secondary border-end-0">
             <i class="bi bi-search"></i>
@@ -27,38 +28,17 @@
                  placeholder="Search table...">
         </div>
       </div>
-      <!-- Category Filter (Narrow) -->
+      <!-- Category Filter -->
       <div class="col-12 col-lg-2">
-        <select id="categoryFilter"
-                class="form-select form-select-sm"
-                aria-label="Category filter">
-          <option value="">Category: All</option>
-          {% for choice in categories|dictsort:1 %}
-            <option value="{{ choice.0 }}">Category: {{ choice.1 }}</option>
-          {% endfor %}
-        </select>
+        {% include "databruce/partials/multiselect_filter.html" with table_id="articleTable" name="category" label="Category" choices=categories col_index=2 %}
       </div>
-      <!-- Collection Filter (Slightly Wider) -->
-      <div class="col-12 col-lg-3">
-        <select id="collectionFilter"
-                class="form-select form-select-sm"
-                aria-label="Collection filter">
-          <option value="">Collection: All</option>
-          {% for choice in collections %}
-            <option value="{{ choice.name }}">Collection: {{ choice.name }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <!-- Language Filter (Narrow) -->
+      <!-- Collection Filter -->
       <div class="col-12 col-lg-2">
-        <select id="languageFilter"
-                class="form-select form-select-sm"
-                aria-label="Language filter">
-          <option value="">Language: All</option>
-          {% for choice in languages|dictsort:1 %}
-            <option value="{{ choice.0 }}">Language: {{ choice.1 }}</option>
-          {% endfor %}
-        </select>
+        {% include "databruce/partials/multiselect_filter.html" with table_id="articleTable" name="collection" label="Collection" choices=collections col_index=4 %}
+      </div>
+      <!-- Language Filter -->
+      <div class="col-12 col-lg-2">
+        {% include "databruce/partials/multiselect_filter.html" with table_id="articleTable" name="language" label="Language" choices=languages col_index=7 %}
       </div>
     </div>
     <div class="row my-3">
@@ -144,7 +124,7 @@
           'name': 'source'
         }, {
           'data': 'collection',
-          'name': 'collection__name'
+          'name': 'collection__slug'
         }, {
           'data': 'published_at',
           'name': 'published_at',
@@ -232,16 +212,6 @@
             el.textContent = `of ${info.pages || 1}`;
           })
         }
-      });
-
-      $('#categoryFilter').on('change', function() {
-        var selectedValue = this.value;
-
-        value = selectedValue.replaceAll(' ', '-');
-
-        table.order([
-          [0, 'asc']
-        ]).column(2).search(selectedValue ? selectedValue : '', true, false).draw();
       });
 
       $('#languageFilter').on('change', function() {

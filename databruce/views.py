@@ -270,7 +270,6 @@ class IndexView(PageTitleMixin, TemplateView):
 
     if queryset:
       context["featured_event"] = queryset.first()
-      print(context["featured_event"])
     else:
       context["featured_event"] = queryset = (
         Event.objects.select_related(

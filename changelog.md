@@ -767,7 +767,7 @@ First public release of the site. Site was locked behind a login and accounts on
 
 - Fixed album breakdown "expand all" button
 
-# v1.43 (December 2026)
+# v1.43 (December 23, 2026)
 
 ## Added
 
@@ -785,3 +785,10 @@ First public release of the site. Site was locked behind a login and accounts on
 
 - Removed event date match from event search modal. Was causing issues with the results.
 - [Event Detail] Changed Prev/Next buttons. Moved them into the header card and changed their color. If there are no prev/next events then the respective button is now disabled. Very much influenced by WTED Archives.
+
+# v1.44 (December 24, 2026)
+
+## Changed
+
+- [Articles] Category/Collection/Language filters changed from dropdowns to multiselect boxes. Multiple items can be selected at once and the search will look for all of them. There is also a clear button to reset the table.
+- [Nugs Releases] Category filter (First Friday/Christmas/Tour Archive) changed to multiselect.

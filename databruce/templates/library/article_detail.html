@@ -28,6 +28,13 @@
     <div class="text-sm">
       Source: <span class="fw-semibold">{{ article.source }}</span>
     </div>
+    {% if article.source_url %}
+      <div class="text-sm">
+        Source URL: <span class="fw-semibold">
+        <a href="{{ article.source_url }}">{{ article.source_url }}</a>
+        </span>
+      </div>
+    {% endif %}
     <div class="text-sm">
       Published Date: <span class="fw-semibold">{{ article.published_at|date:"F j, Y" }}</span>
     </div>
