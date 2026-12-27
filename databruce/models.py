@@ -1,4 +1,3 @@
-import re
 from uuid import uuid4
 
 from django.contrib.auth.models import AbstractUser
@@ -605,7 +604,7 @@ class Venue(BaseModel):
 
   formatted = models.CharField(max_length=255, blank=True, default=None, null=True)
 
-  capacity = models.IntegerField(default=0)
+  capacity = models.IntegerField(default=0, blank=True, null=False)
   website_url = models.CharField(default=None, blank=True, max_length=255)
   wikipedia_url = models.CharField(default=None, blank=True, max_length=255)
 
@@ -877,24 +876,24 @@ class Event(BaseModel):
 
     return f"[{self.id}] {date}"
 
-  def save(self, *args, **kwargs):
-    if self.note:
-      # Strip out any raw HTML tag patterns
-      text = re.sub(r"<[^>]*>", "", self.note)
-      # Strip out markdown link formats like [anchor](url) -> anchor
-      text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
-      # Normalize internal multi-space gaps into single spaces
-      text = re.sub(r"\s+", " ", text).strip()
+  # def save(self, *args, **kwargs):
+  #   if self.note:
+  #     # Strip out any raw HTML tag patterns
+  #     text = re.sub(r"<[^>]*>", "", self.note)
+  #     # Strip out markdown link formats like [anchor](url) -> anchor
+  #     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+  #     # Normalize internal multi-space gaps into single spaces
+  #     text = re.sub(r"\s+", " ", text).strip()
 
-      # Truncate string to 250 characters and append trailing ellipses
-      if len(text) > 250:  # noqa: PLR2004
-        self.summary = text[:250] + "..."
-      else:
-        self.summary = text
-    else:
-      self.summary = ""
+  #     # Truncate string to 250 characters and append trailing ellipses
+  #     if len(text) > 250:  # noqa: PLR2004
+  #       self.summary = text[:250] + "..."
+  #     else:
+  #       self.summary = text
+  #   else:
+  #     self.summary = ""
 
-    super().save(*args, **kwargs)
+  #   super().save(*args, **kwargs)
 
   def get_date(self) -> str:
     if self.date:
