@@ -274,7 +274,7 @@
               <div class="d-none d-xl-block">{% partial event-note %}</div>
             {% endif %}
             {% if start_time or scheduled_time or event.length or event.public %}
-              <div class="row d-flex gap-3 gap-lg-3">
+              <div class="row d-flex g-3">
                 {% if start_time or scheduled_time or event.length %}
                   <div class="col-12 col-md-6 col-xl-12">
                     <div class="card h-100">
@@ -430,7 +430,7 @@
                          class="bi bi-question-circle-fill"></i>
                     </span>
                   </div>
-                  <div class="card-body py-2">{{ event.also_appearing }}</div>
+                  <div class="card-body py-2 text-sm">{{ event.also_appearing }}</div>
                 </div>
               </div>
             {% endif %}

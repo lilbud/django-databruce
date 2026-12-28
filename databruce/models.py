@@ -748,7 +748,7 @@ class Event(BaseModel):
   )
 
   note = models.TextField(default=None, blank=True)
-  summary = models.CharField(max_length=255, blank=True)
+  summary = models.CharField(max_length=255, blank=True, null=True)
 
   bootleg = models.BooleanField(default=False, help_text="Event has a bootleg")
   is_stats_eligible = models.BooleanField(
@@ -2010,7 +2010,7 @@ class StudioSession(BaseModel):
   first_event = models.ForeignKey(
     to=Event,
     on_delete=models.SET_NULL,
-    db_column="first_event",
+    db_column="first",
     related_name="session_first_event",
     null=True,
   )
@@ -2018,7 +2018,7 @@ class StudioSession(BaseModel):
   last_event = models.ForeignKey(
     to=Event,
     on_delete=models.SET_NULL,
-    db_column="last_event",
+    db_column="last",
     related_name="session_last_event",
     null=True,
   )

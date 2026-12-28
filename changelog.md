@@ -792,3 +792,11 @@ First public release of the site. Site was locked behind a login and accounts on
 
 - [Articles] Category/Collection/Language filters changed from dropdowns to multiselect boxes. Multiple items can be selected at once and the search will look for all of them. There is also a clear button to reset the table.
 - [Nugs Releases] Category filter (First Friday/Christmas/Tour Archive) changed to multiselect.
+
+# v1.45 (December 28, 2026)
+
+- [Navbar] Add secondary dropdown to "Events by Year" which shows all years laid out
+- [Offcanvas] Add "Events By Year" under main button.
+- [Event Table] Changing page now adds a param to the URL which will auto load the specified page.
+- [Event Detail] Event Note font size increased
+- [Event Detail] Fixed rating/set times cards not wrapping correctly on small screen

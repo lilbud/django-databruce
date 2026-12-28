@@ -292,7 +292,12 @@ class IndexView(PageTitleMixin, TemplateView):
     )
 
     context["latest_blog_post"] = BlogPost.objects.order_by("-published_at").first()
-
+    context["years"] = (
+      Event.objects.values_list("date__year", flat=True)
+      .exclude(date__isnull=True)
+      .distinct()
+      .order_by("-date__year")
+    )
     context["event_count"] = Event.objects.count()
     context["song_count"] = Song.objects.count()
     context["tour_count"] = Tour.objects.count()

@@ -78,6 +78,14 @@ event_table_columns = [
 ]
 
 function eventTable(url) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const pageParam = parseInt(urlParams.get('page'), 10);
+  const pageLength = 100;
+
+  const initialStart = (!isNaN(pageParam) && pageParam > 1)
+    ? (pageParam - 1) * pageLength
+    : 0;
+
   var table = new DataTable('#eventTable', {
     ajax: {
       'url': url,
@@ -97,9 +105,10 @@ function eventTable(url) {
         }
       }
     },
+    displayStart: initialStart,
     scrollX: true,
     autoWidth: false,
-    pageLength: 100,
+    pageLength: pageLength,
     columnDefs: event_table_defs,
     columns: event_table_columns,
     order: [[1, 'asc']],
@@ -192,6 +201,20 @@ function eventTable(url) {
   publicityFilter.addEventListener('change', function () {
     var selectedValue = this.value;
     table.order([[1, 'asc']]).column(7).search(selectedValue ? selectedValue : '', true, false).draw();
+  });
+
+  table.on('page.dt', function () {
+    const info = table.page.info();
+    const currentPage = info.page + 1; // Convert 0-based index to 1-based
+
+    const url = new URL(window.location);
+    if (currentPage === 1) {
+      url.searchParams.delete('page'); // Keep URL clean on page 1
+    } else {
+      url.searchParams.set('page', currentPage);
+    }
+
+    window.history.replaceState({}, '', url);
   });
 }
 

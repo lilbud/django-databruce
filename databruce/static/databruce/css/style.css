@@ -215,6 +215,112 @@ body {
   font-size: 0 !important;
 }
 
+.navbar-nav .dropdown-menu li,
+.dropdown-menu li {
+  position: relative;
+}
+
+.navbar-nav .dropdown-menu .dropdown-submenu,
+.dropdown-menu .dropdown-submenu {
+  display: none;
+  position: absolute;
+  left: 100%;
+  top: -7px;
+  z-index: 1050;
+  /* Ensures it sits above sibling items and page content */
+}
+
+.navbar-nav .dropdown-menu .dropdown-submenu-left,
+.dropdown-menu .dropdown-submenu-left {
+  right: 100%;
+  left: auto;
+}
+
+.dropdown-menu>li:hover>.dropdown-submenu,
+#eventYear:hover>#yearMenu {
+  display: block;
+  opacity: 1 !important;
+  visibility: visible !important;
+  /* columns: 7; */
+  padding: 0.5rem
+}
+
+
+
+.dropdown-menu.submenu-wide,
+.dropdown-menu:has(.submenu-columns) {
+  width: max-content;
+  max-width: none;
+  overflow: visible;
+}
+
+.submenu-columns.d-flex {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(4.5rem, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: start;
+}
+
+.offcanvas.show #yearMenu {
+  display: block;
+  opacity: 1 !important;
+  visibility: visible !important;
+  padding: 0.5rem;
+  width: 367px;
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.offcanvas.show .submenu-columns.d-flex {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.offcanvas.show .submenu-column {
+  flex: 0 0 25%;
+  max-width: 20%;
+  box-sizing: border-box;
+}
+
+.offcanvas.show .submenu-column {
+  min-width: 0;
+}
+
+.offcanvas #yearMenu .dropdown-header {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.offcanvas.show .submenu-column .dropdown-item {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.submenu-column {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* .navbar-nav .dropdown-menu>li:hover>.dropdown-submenu,
+.dropdown-menu>li:hover>.dropdown-submenu {
+  display: block;
+} */
+
+/* Mobile collapsed navbar: indent years inline below "Events By Year" */
+/* @media (max-width: 991.98px) {
+  .navbar .dropdown-submenu>.dropdown-menu {
+    display: block;
+    position: static;
+    border: 0;
+    box-shadow: none;
+    padding-left: 1rem;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+} */
+
 /* optional for screen readers */
 .sr-only {
   position: absolute;
@@ -680,7 +786,7 @@ button:disabled {
 
 .dropdown-item {
   font-size: var(--text-sm) !important;
-  overflow: hidden !important;
+  /* overflow: hidden !important; */
 }
 
 .dropdown-menu .dropdown-item {
@@ -886,6 +992,10 @@ a.search-item:hover>small {
   justify-content: center;
   align-items: center;
   gap: 0.25rem !important;
+}
+
+.event-note {
+  font-size: 0.8rem;
 }
 
 /* Apply margin to everything EXCEPT the very last element */
@@ -1105,7 +1215,7 @@ button {
   opacity: 0;
   visibility: hidden;
   border-radius: var(--bs-border-radius) !important;
-  overflow-x: hidden;
+  /* overflow-x: hidden; */
   transform: translateY(2px);
 }
 

@@ -16,7 +16,11 @@ def get_navbar_links() -> list[dict[str, Any]]:
       "match_keyword": "events",
       "icon": "bi-calendar-fill",
       "children": [
-        {"name": "Events By Year", "url": "events"},
+        {
+          "name": "Events By Year",
+          "url": "events",
+          "id": "eventYear",
+        },
         {"name": "Event Runs", "url": "runs"},
         {
           "name": "Events By Type",

@@ -45,14 +45,14 @@
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
                     aria-haspopup="true"
-                    id="nav-dropdown-{{ forloop.counter }}">{{ item.name }}</button>
+                    id="nav-dropdown-{{ forloop.counter }} ">{{ item.name }}</button>
             <ul class="dropdown-menu"
                 aria-labelledby="nav-dropdown-{{ forloop.counter }}">
               {% for child in item.children %}
                 {% if child.name != "News" %}
-                  <li>
+                  <li id="{{ child.id }}">
                     <a class="dropdown-item"
-                       href=" {% if child.kwargs %} {% url child.url slug=child.kwargs.slug %} {% else %} {% url child.url %} {% endif %}">{{ child.name }}</a>
+                       href="{% if child.kwargs %} {% url child.url slug=child.kwargs.slug %} {% else %} {% url child.url %} {% endif %}">{{ child.id }}</a>
                   </li>
                 {% endif %}
               {% endfor %}
