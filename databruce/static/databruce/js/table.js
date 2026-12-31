@@ -115,9 +115,6 @@ async function createTable(url, columns, tableSelectorOrElem, options) {
       });
     }
 
-    // tbody.innerHTML = '';
-    // tbody.append(fragment);
-
   } catch (error) {
     console.error('Fetch operation failed:', error);
   }

@@ -245,6 +245,12 @@ body {
   padding: 0.5rem
 }
 
+#yearMenu:hover {
+  display: block;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 
 
 .dropdown-menu.submenu-wide,
@@ -301,6 +307,12 @@ body {
 .submenu-column {
   min-width: 0;
   white-space: nowrap;
+}
+
+.truncate {
+  white-space: wrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* .navbar-nav .dropdown-menu>li:hover>.dropdown-submenu,

@@ -18,11 +18,12 @@ song_table_columns = [
     'name': 'song__slug, song__name',
     'width': '15rem',
     'className': 'all',
+    'type': 'string',
     'render': function (data, type, row, meta) {
       return data ? `<a href="/songs/${data.slug}">${data.name}</a>` : '';
     },
   },
-  { 'data': 'song.category', 'name': 'song__category__name', 'width': '15rem', 'className': '' },
+  { 'data': 'song.category', 'name': 'song__category__name', 'width': '15rem', 'className': '', 'type': 'string', },
   {
     'data': 'first_event',
     'name': 'first_event',
@@ -43,12 +44,10 @@ song_table_columns = [
       }
     },
   },
-  { 'data': 'song__original', 'name': 'song__original', 'visible': false, 'orderable': false },
+  { 'data': 'song__original', 'name': 'song__original', 'visible': false, 'orderable': false, 'type': 'string', },
 ]
 
 function songTable(url, height, tableID) {
-  let searchTimeout;
-
   if (!tableID) {
     tableID = '#songTable';
   }

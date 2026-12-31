@@ -800,3 +800,4 @@ First public release of the site. Site was locked behind a login and accounts on
 - [Event Table] Changing page now adds a param to the URL which will auto load the specified page.
 - [Event Detail] Event Note font size increased
 - [Event Detail] Fixed rating/set times cards not wrapping correctly on small screen
+- [Table] First attempt at cleaning up datatable code.

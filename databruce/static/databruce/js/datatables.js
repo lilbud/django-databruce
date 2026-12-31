@@ -27,7 +27,6 @@ DataTable.feature.register('customOrder', function (settings, opts) {
   let api = new DataTable.Api(settings);
 
   // Clear loading/placeholder items
-  // select.empty();
   if (select) {
     select.innerHTML = '';
 
@@ -66,7 +65,6 @@ DataTable.feature.register('customOrder', function (settings, opts) {
     });
 
     // 3. Dropdown-to-Table Sync (Cleanly namespaced event)
-
     select.addEventListener('change', function (e) {
       let val = e.target.value;
 
@@ -104,15 +102,10 @@ DataTable.feature.register('customOrder', function (settings, opts) {
 // needed to fix pages with multiple tables behind tabs
 Object.assign(DataTable.defaults, {
   searching: true,
-  // fixedHeader: {
-  //   headerOffset: 52,
-  // },
   fixedHeader: true,
-  // scrollX: true,
   serverSide: true,
   processing: true,
   paging: true,
-  // autoWidth: false,
   ordering: {
     indicators: false,
     handler: true,

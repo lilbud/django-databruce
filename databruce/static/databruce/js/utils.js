@@ -126,3 +126,27 @@ function getTourPositionBadge(row) {
   }
   return null;
 }
+
+// Helper function to sync all pagination UI elements
+function updatePaginationUI(api) {
+  const pageInfo = api.page.info();
+  const isFirstPage = pageInfo.page === 0;
+  const isLastPage = pageInfo.page >= pageInfo.pages - 1;
+
+  prevBtns.forEach(btn => btn.disabled = isFirstPage);
+  nextBtns.forEach(btn => btn.disabled = isLastPage);
+
+  inputs.forEach(el => {
+    el.value = pageInfo.page + 1;
+    el.max = pageInfo.pages || 1;
+  });
+
+  totalSpans.forEach(el => {
+    el.textContent = `of ${pageInfo.pages || 1}`;
+  });
+
+  if (tableInfo) {
+    const start = pageInfo.recordsDisplay === 0 ? 0 : pageInfo.start + 1;
+    tableInfo.textContent = `Showing ${start} to ${pageInfo.end} of ${pageInfo.recordsDisplay} entries`;
+  }
+}

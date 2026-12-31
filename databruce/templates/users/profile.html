@@ -164,55 +164,7 @@
           </div>
         </div>
         <div id="events" class="tab-pane fade">{% include "databruce/partials/event_table.html" %}</div>
-        <div id="songs" class="tab-pane fade">
-          {% include "databruce/partials/song_table.html" %}
-          {% comment %} <div class="d-grid gap-3">
-            <div class="row my-2">
-              <div class="d-flex flex-sm-row align-items-center justify-content-center column-gap-3 flex-wrap song-controls"
-                   id="songTableControls">
-                {% include "databruce/partials/table_pagination.html" %}
-                <div class="dt-info order-3"
-                     aria-live="polite"
-                     role="status"
-                     id="songTableInfo"></div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col">
-                <div class="card">
-                  <div class="card-body p-0">
-                    <div class="row">
-                      <div class="table-responsive">
-                        <table class="table table-hover display" id="songTable">
-                          <thead>
-                            <tr>
-                              <th class="all">Times Seen</th>
-                              <th class="all">Song</th>
-                              <th class="all">Category</th>
-                              <th class="all">First</th>
-                              <th class="all">Last</th>
-                              <th class="all">Original</th>
-                            </tr>
-                          </thead>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="row my-2">
-              <div class="d-flex flex-sm-row align-items-center justify-content-center column-gap-3 flex-wrap song-controls"
-                   id="userSeenTableControls">
-                {% include "databruce/partials/table_pagination.html" %}
-                <div class="dt-info order-3"
-                     aria-live="polite"
-                     role="status"
-                     id="songTableInfo"></div>
-              </div>
-            </div>
-          </div> {% endcomment %}
-        </div>
+        <div id="songs" class="tab-pane fade">{% include "databruce/partials/song_table.html" %}</div>
         <div id="albums" class="tab-pane fade">
           <div class="col-12">
             <div class="row g-3" id="albumCardContainer"></div>

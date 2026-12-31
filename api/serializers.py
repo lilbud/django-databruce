@@ -1436,7 +1436,6 @@ class ArticlesSerializer(serializers.ModelSerializer):
     fields = [
       "title",
       "author",
-      "slug",
       "language",
       "published_at",
       "created_at",

@@ -1,3 +1,5 @@
+
+
 event_table_defs = [
   { targets: [0, 2, 7], width: '1rem', orderable: false, columnControl: [] },
   { targets: [0, 2], orderable: false, searchable: false },
@@ -113,84 +115,72 @@ function eventTable(url) {
     columns: event_table_columns,
     order: [[1, 'asc']],
     initComplete: function (settings, json) {
-      var api = this.api();
-      var info = api.page.info();
-
+      const api = this.api();
       const eventCountBadge = document.getElementById('event-count-badge');
+
+      const inputs = document.querySelectorAll('.event-controls .page-input');
+      const prevBtns = document.querySelectorAll('.event-controls .btn-prev');
+      const nextBtns = document.querySelectorAll('.event-controls .btn-next');
+      const totalSpans = document.querySelectorAll('.event-controls .total-pages');
+      const tableInfo = document.querySelector('.event_table_info');
+
+      function updatePaginationUI() {
+        const pageInfo = api.page.info();
+        const isFirstPage = pageInfo.page === 0;
+        const isLastPage = pageInfo.page >= pageInfo.pages - 1;
+
+        prevBtns.forEach(btn => btn.disabled = isFirstPage);
+        nextBtns.forEach(btn => btn.disabled = isLastPage);
+
+        inputs.forEach(el => {
+          el.value = pageInfo.page + 1;
+          el.max = pageInfo.pages || 1;
+        });
+
+        totalSpans.forEach(el => {
+          el.textContent = `of ${pageInfo.pages || 1}`;
+        });
+
+        if (tableInfo) {
+          const start = pageInfo.recordsDisplay === 0 ? 0 : pageInfo.start + 1;
+          tableInfo.textContent = `Showing ${start} to ${pageInfo.end} of ${pageInfo.recordsDisplay} entries`;
+        }
+      }
 
       if (eventCountBadge) {
         eventCountBadge.textContent = info.recordsTotal;
       }
 
-      const input = document.querySelectorAll('.event-controls .page-input');
-      const prevBtn = document.querySelectorAll('.event-controls .btn-prev');
-      const nextBtn = document.querySelectorAll('.event-controls .btn-next');
-      const totalSpan = document.querySelectorAll('.event-controls .total-pages');
-      const tableInfo = document.querySelector('.event_table_info');
-
-      // Initial button states
-      input.forEach(el => {
-        el.value = info.page + 1;
-
+      // 1. Page input listeners (also handles pressing Enter)
+      inputs.forEach(el => {
         el.addEventListener('change', function () {
+          const max = Math.max(0, api.page.info().pages - 1);
           let val = parseInt(this.value, 10) - 1;
-          const max = api.page.info().pages - 1;
 
-          if (val < 0) val = 0;
+          if (isNaN(val) || val < 0) val = 0;
           if (val > max) val = max;
 
-          this.value = val;
+          this.value = val + 1; // Keep 1-based page number in the input
           api.page(val).draw('page');
-        })
-      });
-
-      prevBtn.forEach(el => {
-        el.disabled = info.page === 0;
-
-        el.addEventListener('click', function () {
-          prevPage(table);
         });
       });
 
-      nextBtn.forEach(el => {
-        el.disabled = info.page >= info.pages - 1;
+      // 2. Delegated click listener matching your .btn-next / .btn-prev classes
+      document.addEventListener('click', (e) => {
+        const nextBtn = e.target.closest('.btn-next');
+        const prevBtn = e.target.closest('.btn-prev');
 
-        el.addEventListener('click', function () {
-          nextPage(table);
-        });
+        if (nextBtn && !nextBtn.disabled) {
+          api.page('next').draw('page');
+        } else if (prevBtn && !prevBtn.disabled) {
+          api.page('previous').draw('page');
+        }
       });
 
-      tableInfo.textContent = `Showing ${info.start + 1} to ${info.end} of ${info.recordsTotal} entries`;
+      // 3. Sync UI on every draw AND immediately on initial load
+      api.on('draw', updatePaginationUI);
+      updatePaginationUI();
 
-      api.on('draw', () => {
-        const pageInfo = api.page.info();
-
-        input.forEach(el => {
-          el.value = pageInfo.page + 1;
-          el.setAttribute('max', pageInfo.pages);
-        });
-
-        totalSpan.forEach(el => {
-          el.textContent = `of ${pageInfo.pages || 1}`;
-        });
-
-        prevBtn.forEach(el => {
-          el.disabled = pageInfo.page === 0;
-        });
-
-        nextBtn.forEach(el => {
-          el.disabled = pageInfo.page >= pageInfo.pages - 1;
-        });
-
-        tableInfo.textContent = `Showing ${pageInfo.start + 1} to ${pageInfo.end} of ${pageInfo.recordsTotal} entries`;
-      });
-
-      // totalSpan.textContent = `of ${info.pages || 1}`;
-      totalSpan.forEach(el => {
-        el.textContent = `of ${info.pages || 1}`;
-      })
-
-      reloadTooltips();
     }
   });
 

@@ -42,7 +42,7 @@
       </div>
     </div>
     <div class="row my-3">
-      <div class="d-flex flex-sm-row align-items-center justify-content-center column-gap-3 flex-wrap"
+      <div class="d-flex flex-sm-row align-items-center justify-content-center column-gap-3 flex-wrap table-pagination"
            id="controls">
         {% include "databruce/partials/table_pagination.html" %}
         <div class="dt-info order-3"
@@ -78,16 +78,66 @@
       </div>
     </div>
     <div class="row mt-3">
-      <div class="d-flex flex-sm-row align-items-center justify-content-center column-gap-3 flex-wrap"
+      <div class="d-flex flex-sm-row align-items-center justify-content-center column-gap-3 flex-wrap table-pagination"
            id="controls">{% include "databruce/partials/table_pagination.html" %}</div>
     </div>
   </div>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const truncateText = (str) => {
-        return str.length > 70 ? str.slice(0, 70) + '...' : str;
-      };
+  {% comment %} <script type="module">
+   import {
+     initManagedTable
+   } from "/static/databruce/js/managed-table.js";
 
+   document.addEventListener("DOMContentLoaded", () => {
+     initManagedTable("#articleTable", {
+       ajax: {
+         url: "/api/v1/articles/?format=custom"
+       },
+       order: [
+         [0, "asc"]
+       ],
+       pageLength: 100,
+       columns: [{
+         data: "title",
+         name: "title",
+         width: "25rem",
+         render: (data, type, row) =>
+           data ? `<a class="truncate d-block" href="/library/article/${row.uuid}">${data}</a>` : "",
+       }, {
+         data: "author",
+         name: "author",
+         class: "text-nowrap",
+         render: (d) => d || ""
+       }, {
+         data: "category",
+         name: "category",
+         render: (d) => d || ""
+       }, {
+         data: "source",
+         name: "source"
+       }, {
+         data: "collection",
+         name: "collection__slug"
+       }, {
+         data: "published_at",
+         name: "published_at",
+         type: "text",
+         render: (d) => d || ""
+       }, {
+         data: "created_at",
+         name: "created_at"
+       }, {
+         data: "language",
+         name: "language",
+         orderable: false
+       }, ],
+     });
+   });
+ </script> {% endcomment %}
+  <script type="module">
+    import {
+      renderers
+    } from "/static/databruce/js/managed-table.js";
+    document.addEventListener("DOMContentLoaded", () => {
       var table = new DataTable('#articleTable', {
         ajax: {
           'url': '/api/v1/articles/?format=custom',
@@ -102,131 +152,109 @@
         columns: [{
           'data': 'title',
           'name': 'title',
-          'width': '20rem',
-          'class': 'text-wrap',
-          'render': function(data, type, row, meta) {
-            return data ? `<a href="/library/article/${row.uuid}">${truncateText(data)}</a>` : '';
-          },
+          'width': '25rem',
+          'type': 'string',
+          'render': renderers.link((row) => `/library/article/${row.uuid}`),
         }, {
           'data': 'author',
           'name': 'author',
-          'render': function(data, type, row, meta) {
-            return data ? data : ''
-          },
+          'class': 'text-nowrap',
+          'type': 'string',
+          'render': renderers.text((data) => data),
         }, {
           'data': 'category',
           'name': 'category',
-          'render': function(data, type, row, meta) {
-            return data ? data : ''
-          },
+          'type': 'string',
+          'render': (data, type, row) => data || '',
         }, {
           'data': 'source',
-          'name': 'source'
+          'name': 'source',
+          'type': 'string',
+          'render': (data, type, row) => data || '',
         }, {
           'data': 'collection',
-          'name': 'collection__slug'
+          'name': 'collection__slug',
+          'type': 'string',
+          'render': (data, type, row) => data || '',
         }, {
           'data': 'published_at',
           'name': 'published_at',
-          'type': 'text',
-          'render': function(data, type, row, meta) {
-            return data ? data : ''
-          },
+          'type': 'string',
+          'render': (data, type, row) => data || '',
         }, {
           'data': 'created_at',
           'name': 'created_at',
+          'type': 'string',
+          'render': (data, type, row) => data || '',
         }, {
           'data': 'language',
           'name': 'language',
+          'render': (data, type, row) => data || '',
           'orderable': false,
         }, ],
         initComplete: function(settings, json) {
-          let api = this.api();
-          let info = api.page.info();
+          const api = this.api();
 
-          const input = document.querySelectorAll('.page-input');
-          const prevBtn = document.querySelectorAll('.btn-prev');
-          const nextBtn = document.querySelectorAll('.btn-next');
-          const totalSpan = document.querySelectorAll('.total-pages');
+          const inputs = document.querySelectorAll('.page-input');
+          const prevBtns = document.querySelectorAll('.btn-prev');
+          const nextBtns = document.querySelectorAll('.btn-next');
+          const totalSpans = document.querySelectorAll('.total-pages');
           const tableInfo = document.getElementById('tableInfo');
 
-          // Initial button states
-          input.forEach(el => {
-            el.value = info.page + 1;
-
-            el.addEventListener('change', function() {
-              let val = parseInt(this.value, 10) - 1;
-              const max = api.page.info().pages - 1;
-
-              if (val < 0) val = 0;
-              if (val > max) val = max;
-
-              this.value = val;
-              api.page(val).draw('page');
-            })
-          });
-
-          prevBtn.forEach(el => {
-            el.disabled = info.page === 0;
-
-            el.addEventListener('click', function() {
-              prevPage(table);
-            });
-          });
-
-          nextBtn.forEach(el => {
-            el.disabled = info.page >= info.pages - 1;
-
-            el.addEventListener('click', function() {
-              nextPage(table);
-            });
-          });
-
-          tableInfo.textContent = `Showing ${info.start + 1} to ${info.end} of ${info.recordsTotal} entries`;
-
-          api.on('draw', () => {
+          // Helper function to sync all pagination UI elements
+          function updatePaginationUI() {
             const pageInfo = api.page.info();
+            const isFirstPage = pageInfo.page === 0;
+            const isLastPage = pageInfo.page >= pageInfo.pages - 1;
 
-            input.forEach(el => {
+            prevBtns.forEach(btn => btn.disabled = isFirstPage);
+            nextBtns.forEach(btn => btn.disabled = isLastPage);
+
+            inputs.forEach(el => {
               el.value = pageInfo.page + 1;
-              el.max = pageInfo.pages;
+              el.max = pageInfo.pages || 1;
             });
 
-            totalSpan.forEach(el => {
+            totalSpans.forEach(el => {
               el.textContent = `of ${pageInfo.pages || 1}`;
             });
 
-            prevBtn.forEach(el => {
-              el.disabled = pageInfo.page === 0;
-            });
+            if (tableInfo) {
+              const start = pageInfo.recordsDisplay === 0 ? 0 : pageInfo.start + 1;
+              tableInfo.textContent = `Showing ${start} to ${pageInfo.end} of ${pageInfo.recordsDisplay} entries`;
+            }
+          }
 
-            nextBtn.forEach(el => {
-              el.disabled = pageInfo.page >= pageInfo.pages - 1;
-            });
+          // 1. Page input listeners (also handles pressing Enter)
+          inputs.forEach(el => {
+            el.addEventListener('change', function() {
+              const max = Math.max(0, api.page.info().pages - 1);
+              let val = parseInt(this.value, 10) - 1;
 
-            tableInfo.textContent = `Showing ${pageInfo.start + 1} to ${pageInfo.end} of ${pageInfo.recordsTotal} entries`;
+              if (isNaN(val) || val < 0) val = 0;
+              if (val > max) val = max;
+
+              this.value = val + 1; // Keep 1-based page number in the input
+              api.page(val).draw('page');
+            });
           });
 
-          totalSpan.forEach(el => {
-            el.textContent = `of ${info.pages || 1}`;
-          })
+          // 2. Delegated click listener matching your .btn-next / .btn-prev classes
+          document.addEventListener('click', (e) => {
+            const nextBtn = e.target.closest('.btn-next');
+            const prevBtn = e.target.closest('.btn-prev');
+
+            if (nextBtn && !nextBtn.disabled) {
+              api.page('next').draw('page');
+            } else if (prevBtn && !prevBtn.disabled) {
+              api.page('previous').draw('page');
+            }
+          });
+
+          // 3. Sync UI on every draw AND immediately on initial load
+          api.on('draw', updatePaginationUI);
+          updatePaginationUI();
         }
-      });
-
-      $('#languageFilter').on('change', function() {
-        var selectedValue = this.value;
-
-        table.order([
-          [0, 'asc']
-        ]).column(7).search(selectedValue ? selectedValue : '', true, false).draw();
-      });
-
-      $('#collectionFilter').on('change', function() {
-        var selectedValue = this.value;
-
-        table.order([
-          [0, 'asc']
-        ]).column(4).search(selectedValue ? selectedValue : '', true, false).draw();
       });
 
       tableSearch(table, 'search');
